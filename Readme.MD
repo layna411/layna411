@@ -49,18 +49,6 @@ Passionate about building scalable web applications, Android apps, REST APIs, an
 
 ---
 
-# 🚀 Featured Projects
-
-| Project | Description | Tech Stack |
-|----------|-------------|------------|
-| 🌐 **Astra Co PG Live** | Modern PG & Guest House Booking Platform | React, Firebase |
-| 🛒 **A2ZEE** | E-Commerce Web & Android Application | React, Android, Firebase |
-| 🤖 **IoT Kolam Robot** | AI-based Kolam Drawing Robot | Python, OpenCV, Arduino |
-| 📱 **Android Applications** | Multiple Native Android Projects | Kotlin, Firebase |
-| 🌍 **Portfolio Website** | Personal Animated Portfolio | React, Firebase Hosting |
-
----
-
 # 🏆 GitHub Trophy
 
 <p align="center">
@@ -133,31 +121,6 @@ Passionate about building scalable web applications, Android apps, REST APIs, an
 
 ---
 
-# 💡 Currently Learning
-
-```text
-✔ Spring Boot Microservices
-✔ Advanced React
-✔ Docker & Kubernetes
-✔ REST API Security
-✔ System Design
-✔ Cloud Deployment
-✔ CI/CD
-```
-
----
-
-# 🎯 2026 Goals
-
-- 🚀 Build Production-Ready SaaS Products
-- 🌐 Contribute to Open Source
-- 📱 Publish More Android Apps
-- ☁️ Master Cloud Technologies
-- 🤖 Build AI Powered Applications
-- 💼 Become a Senior Full Stack Developer
-
----
-
 # 💬 Random Dev Quote
 
 <p align="center">
@@ -190,7 +153,7 @@ Passionate about building scalable web applications, Android apps, REST APIs, an
 
 <div align="center">
 
-### ⭐ If you like my work, consider giving my repositories a star!
+### ⭐ If you like my work, consider giving my repositories a ⭐
 
 <img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=170&color=0:00F5FF,100:8A2BE2"/>
 
