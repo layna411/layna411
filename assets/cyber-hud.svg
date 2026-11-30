@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070913" />
+      <stop offset="50%" stop-color="#0a0f24" />
+      <stop offset="100%" stop-color="#05070e" />
+    </linearGradient>
+
+    <!-- Neon Stroke Gradients -->
+    <linearGradient id="neonCyanPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="50%" stop-color="#4169E1" />
+      <stop offset="100%" stop-color="#8A2BE2" />
+    </linearGradient>
+
+    <linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#8A2BE2" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="badgeGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141c38" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#0b1024" stop-opacity="0.85" />
+    </linearGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Cyber Grid Pattern -->
+    <pattern id="cyberGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#00F5FF" stroke-width="0.5" stroke-opacity="0.07" />
+      <circle cx="0" cy="0" r="1" fill="#00F5FF" fill-opacity="0.25" />
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 4px #00F5FF); }
+      50% { opacity: 1; filter: drop-shadow(0 0 12px #8A2BE2); }
+    }
+    @keyframes scanline {
+      0% { transform: translateY(-360px); }
+      100% { transform: translateY(360px); }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .hud-border { stroke-dasharray: 8 4; animation: pulseGlow 4s ease-in-out infinite; }
+    .status-blink { animation: blink 1.2s infinite; }
+    .scan-bar { animation: scanline 8s linear infinite; }
+    .chip-1 { animation: floatChip 3s ease-in-out infinite; }
+    .chip-2 { animation: floatChip 3.4s ease-in-out 0.4s infinite; }
+    .chip-3 { animation: floatChip 3.2s ease-in-out 0.8s infinite; }
+    .chip-4 { animation: floatChip 3.6s ease-in-out 1.2s infinite; }
+    .chip-5 { animation: floatChip 3.1s ease-in-out 1.6s infinite; }
+  </style>
+
+  <!-- Background Base -->
+  <rect width="900" height="360" rx="16" fill="url(#bgGrad)" stroke="#1a2240" stroke-width="1.5" />
+  
+  <!-- Cyber Grid Overlay -->
+  <rect width="900" height="360" rx="16" fill="url(#cyberGrid)" />
+
+  <!-- Animated Scanner Laser -->
+  <g opacity="0.3">
+    <line x1="0" y1="0" x2="900" y2="0" stroke="url(#neonCyanPurple)" stroke-width="2" class="scan-bar" filter="url(#glowSoft)" />
+  </g>
+
+  <!-- Outer HUD Frame with Neon Accent -->
+  <rect x="18" y="18" width="864" height="324" rx="12" fill="none" stroke="#00F5FF" stroke-width="1" stroke-opacity="0.25" />
+  <rect x="24" y="24" width="852" height="312" rx="8" fill="none" stroke="url(#neonCyanPurple)" stroke-width="1.2" class="hud-border" opacity="0.6" />
+
+  <!-- Corner Brackets (Cyber Target Reticles) -->
+  <!-- Top Left -->
+  <path d="M 12 36 L 12 12 L 36 12" fill="none" stroke="#00F5FF" stroke-width="3" filter="url(#glowSoft)" />
+  <!-- Top Right -->
+  <path d="M 864 12 L 888 12 L 888 36" fill="none" stroke="#8A2BE2" stroke-width="3" filter="url(#glowSoft)" />
+  <!-- Bottom Left -->
+  <path d="M 12 324 L 12 348 L 36 348" fill="none" stroke="#00F5FF" stroke-width="3" filter="url(#glowSoft)" />
+  <!-- Bottom Right -->
+  <path d="M 864 348 L 888 348 L 888 324" fill="none" stroke="#8A2BE2" stroke-width="3" filter="url(#glowSoft)" />
+
+  <!-- Header HUD Status Bar -->
+  <g transform="translate(40, 52)">
+    <!-- Status Blinking Dot -->
+    <circle cx="6" cy="0" r="4" fill="#00F5FF" class="status-blink" filter="url(#glowSoft)" />
+    <text x="18" y="4" font-family="'Fira Code', 'Courier New', monospace" font-size="12" fill="#00F5FF" letter-spacing="1.5" font-weight="600">SYS.ONLINE // ARCHITECTURE: FULL-STACK</text>
+    
+    <!-- Right HUD Telemetry -->
+    <text x="820" y="4" text-anchor="end" font-family="'Fira Code', monospace" font-size="11" fill="#7d8bb6" letter-spacing="1">USER: LAYNA411 // NODE: 0x7E2</text>
+    <line x1="0" y1="16" x2="820" y2="16" stroke="#1f2c52" stroke-width="1" />
+  </g>
+
+  <!-- Central Hero Title -->
+  <g transform="translate(450, 142)" text-anchor="middle">
+    <!-- Background Sub-Glow -->
+    <text x="0" y="0" font-family="'Fira Code', 'Segoe UI', sans-serif" font-weight="900" font-size="52" fill="#00F5FF" opacity="0.3" filter="url(#glow)" letter-spacing="6">LAYNA</text>
+    <!-- Sharp Foreground Text -->
+    <text x="0" y="0" font-family="'Fira Code', 'Segoe UI', sans-serif" font-weight="900" font-size="52" fill="url(#neonCyanPurple)" letter-spacing="6">LAYNA</text>
+    
+    <!-- Subtitle Bar -->
+    <text x="0" y="32" font-family="'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="15" fill="#a4b8ec" letter-spacing="3">FULL STACK DEVELOPER • ANDROID • IOT ENGINEER</text>
+    <text x="0" y="56" font-family="'Fira Code', monospace" font-size="12" fill="#00F5FF" opacity="0.9" letter-spacing="1.5">&lt; Code. Create. Innovate. /&gt;</text>
+  </g>
+
+  <!-- Interactive / Floating Tech Chips -->
+  <g transform="translate(100, 245)">
+    <!-- Chip 1: Java & Spring Boot -->
+    <g class="chip-1" transform="translate(0, 0)">
+      <rect width="130" height="36" rx="18" fill="url(#badgeGlass)" stroke="#00F5FF" stroke-width="1" stroke-opacity="0.6" />
+      <circle cx="18" cy="18" r="4" fill="#00F5FF" />
+      <text x="30" y="22" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#e1f8ff">JAVA / SPRING</text>
+    </g>
+
+    <!-- Chip 2: React & Web -->
+    <g class="chip-2" transform="translate(145, 0)">
+      <rect width="125" height="36" rx="18" fill="url(#badgeGlass)" stroke="#4169E1" stroke-width="1" stroke-opacity="0.6" />
+      <circle cx="18" cy="18" r="4" fill="#4169E1" />
+      <text x="30" y="22" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#e1f8ff">REACT.JS</text>
+    </g>
+
+    <!-- Chip 3: Android -->
+    <g class="chip-3" transform="translate(285, 0)">
+      <rect width="125" height="36" rx="18" fill="url(#badgeGlass)" stroke="#00FF88" stroke-width="1" stroke-opacity="0.6" />
+      <circle cx="18" cy="18" r="4" fill="#00FF88" />
+      <text x="30" y="22" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#e1f8ff">ANDROID</text>
+    </g>
+
+    <!-- Chip 4: IoT & Arduino -->
+    <g class="chip-4" transform="translate(425, 0)">
+      <rect width="135" height="36" rx="18" fill="url(#badgeGlass)" stroke="#8A2BE2" stroke-width="1" stroke-opacity="0.6" />
+      <circle cx="18" cy="18" r="4" fill="#8A2BE2" />
+      <text x="30" y="22" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#e1f8ff">IOT &amp; EMBEDDED</text>
+    </g>
+
+    <!-- Chip 5: Firebase & Cloud -->
+    <g class="chip-5" transform="translate(575, 0)">
+      <rect width="125" height="36" rx="18" fill="url(#badgeGlass)" stroke="#FF9900" stroke-width="1" stroke-opacity="0.6" />
+      <circle cx="18" cy="18" r="4" fill="#FF9900" />
+      <text x="30" y="22" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#e1f8ff">FIREBASE / DB</text>
+    </g>
+  </g>
+
+  <!-- Bottom HUD Status Telemetry -->
+  <g transform="translate(40, 316)">
+    <text x="0" y="0" font-family="'Fira Code', monospace" font-size="10" fill="#586b99">STATUS: OPEN TO COLLABORATION</text>
+    <text x="820" y="0" text-anchor="end" font-family="'Fira Code', monospace" font-size="10" fill="#00F5FF" opacity="0.8">ECE BACKGROUND • HARDWARE &amp; SOFTWARE SYNERGY</text>
+  </g>
+</svg>
